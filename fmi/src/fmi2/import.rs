@@ -23,6 +23,8 @@ fn platform_folder(os: &str, arch: &str) -> Option<&'static str> {
         // binaries under binaries/linux64/ by convention, so map to "linux64" here.
         ("linux", "aarch64") => Some("linux64"),
         ("macos", "x86_64") => Some("darwin64"),
+        // Likewise for Apple silicon: exporters such as OpenModelica build into darwin64.
+        ("macos", "aarch64") => Some("darwin64"),
         ("macos", "x86") => Some("darwin32"),
         _ => None,
     }
@@ -115,5 +117,10 @@ mod tests {
     #[test]
     fn linux_aarch64_uses_linux64_platform_folder() {
         assert_eq!(platform_folder("linux", "aarch64"), Some("linux64"));
+    }
+
+    #[test]
+    fn macos_aarch64_uses_darwin64_platform_folder() {
+        assert_eq!(platform_folder("macos", "aarch64"), Some("darwin64"));
     }
 }
